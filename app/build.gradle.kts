@@ -127,6 +127,11 @@ android {
     }
 }
 
+tasks.withType<Test>().configureEach {
+    // Robolectric downloads Android SDK jars separately from Gradle's repositories.
+    systemProperty("robolectric.dependency.repo.url", "https://repo.maven.apache.org/maven2")
+}
+
 val abiVersionOffsets = mapOf("armeabi-v7a" to 1, "arm64-v8a" to 2, "x86" to 3, "x86_64" to 4)
 val baseVersionCode = android.defaultConfig.versionCode!!
 val baseVersionName = android.defaultConfig.versionName!!
